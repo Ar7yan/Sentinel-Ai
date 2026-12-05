@@ -1,0 +1,286 @@
+{
+  "data": "SIMULATED",
+  "windows": 120,
+  "scenarios": [
+    {
+      "name": "A  normal operation",
+      "flagged": {
+        "vibration": 0.0,
+        "acoustic": 0.0,
+        "temperature": 0.0
+      },
+      "reliability": {
+        "vibration": 0.9996649015365333,
+        "acoustic": 0.9996321838116109,
+        "temperature": 0.9999531846443993
+      },
+      "weights": {
+        "vibration": 0.42695061820760744,
+        "acoustic": 0.4309971005323579,
+        "temperature": 0.14205228126003455
+      },
+      "confidence": {
+        "vibration": null,
+        "acoustic": null,
+        "temperature": null
+      },
+      "uncertainty": {
+        "vibration": null,
+        "acoustic": null,
+        "temperature": null
+      }
+    },
+    {
+      "name": "B  vibration disconnected",
+      "flagged": {
+        "vibration": 1.0,
+        "acoustic": 0.0,
+        "temperature": 0.0
+      },
+      "reliability": {
+        "vibration": 0.0,
+        "acoustic": 0.9996321838116109,
+        "temperature": 0.9999531846443993
+      },
+      "weights": {
+        "vibration": 0.0,
+        "acoustic": 0.7521106021364666,
+        "temperature": 0.24788939786353345
+      },
+      "confidence": {
+        "vibration": 0.8946046189813841,
+        "acoustic": null,
+        "temperature": null
+      },
+      "uncertainty": {
+        "vibration": 0.2711618146608813,
+        "acoustic": null,
+        "temperature": null
+      }
+    },
+    {
+      "name": "C  acoustic noise 2x",
+      "flagged": {
+        "vibration": 0.0,
+        "acoustic": 1.0,
+        "temperature": 0.0
+      },
+      "reliability": {
+        "vibration": 0.9996649015365333,
+        "acoustic": 0.5484242712564039,
+        "temperature": 0.9999531846443993
+      },
+      "weights": {
+        "vibration": 0.5302516647888662,
+        "acoustic": 0.2933238880169846,
+        "temperature": 0.17642444719414913
+      },
+      "confidence": {
+        "vibration": null,
+        "acoustic": null,
+        "temperature": null
+      },
+      "uncertainty": {
+        "vibration": null,
+        "acoustic": null,
+        "temperature": null
+      }
+    },
+    {
+      "name": "D  vibration + acoustic disconnected",
+      "flagged": {
+        "vibration": 1.0,
+        "acoustic": 1.0,
+        "temperature": 0.0
+      },
+      "reliability": {
+        "vibration": 0.0,
+        "acoustic": 0.0,
+        "temperature": 0.9999531846443993
+      },
+      "weights": {
+        "vibration": 0.0,
+        "acoustic": 0.0,
+        "temperature": 1.0
+      },
+      "confidence": {
+        "vibration": 0.11324361370689896,
+        "acoustic": 0.0935304669837164,
+        "temperature": null
+      },
+      "uncertainty": {
+        "vibration": 0.7484248260806966,
+        "acoustic": 0.769634925285113,
+        "temperature": null
+      }
+    },
+    {
+      "name": "acoustic disconnected",
+      "flagged": {
+        "vibration": 0.0,
+        "acoustic": 1.0,
+        "temperature": 0.0
+      },
+      "reliability": {
+        "vibration": 0.9996649015365333,
+        "acoustic": 0.0,
+        "temperature": 0.9999531846443993
+      },
+      "weights": {
+        "vibration": 0.7503481687703837,
+        "acoustic": 0.0,
+        "temperature": 0.24965183122961632
+      },
+      "confidence": {
+        "vibration": null,
+        "acoustic": 0.9002088768698608,
+        "temperature": null
+      },
+      "uncertainty": {
+        "vibration": null,
+        "acoustic": 0.24136015567542793,
+        "temperature": null
+      }
+    },
+    {
+      "name": "temperature disconnected",
+      "flagged": {
+        "vibration": 0.0,
+        "acoustic": 0.0,
+        "temperature": 1.0
+      },
+      "reliability": {
+        "vibration": 0.9996649015365333,
+        "acoustic": 0.9996321838116109,
+        "temperature": 0.0
+      },
+      "weights": {
+        "vibration": 0.4976418969526856,
+        "acoustic": 0.5023581030473143,
+        "temperature": 0.0
+      },
+      "confidence": {
+        "vibration": null,
+        "acoustic": null,
+        "temperature": 0.2766910708871484
+      },
+      "uncertainty": {
+        "vibration": null,
+        "acoustic": null,
+        "temperature": 0.6833103210312833
+      }
+    },
+    {
+      "name": "temperature drift (+3 C)",
+      "flagged": {
+        "vibration": 0.0,
+        "acoustic": 0.0,
+        "temperature": 0.0
+      },
+      "reliability": {
+        "vibration": 0.9996649015365333,
+        "acoustic": 0.9996321838116109,
+        "temperature": 0.9999531846443994
+      },
+      "weights": {
+        "vibration": 0.42695061820760744,
+        "acoustic": 0.4309971005323579,
+        "temperature": 0.14205228126003458
+      },
+      "confidence": {
+        "vibration": null,
+        "acoustic": null,
+        "temperature": null
+      },
+      "uncertainty": {
+        "vibration": null,
+        "acoustic": null,
+        "temperature": null
+      }
+    },
+    {
+      "name": "temperature drift (+9 C)",
+      "flagged": {
+        "vibration": 0.0,
+        "acoustic": 0.0,
+        "temperature": 0.0
+      },
+      "reliability": {
+        "vibration": 0.9996649015365333,
+        "acoustic": 0.9996321838116109,
+        "temperature": 0.99734625512943
+      },
+      "weights": {
+        "vibration": 0.42711124426002806,
+        "acoustic": 0.43115925474294736,
+        "temperature": 0.14172950099702453
+      },
+      "confidence": {
+        "vibration": null,
+        "acoustic": null,
+        "temperature": null
+      },
+      "uncertainty": {
+        "vibration": null,
+        "acoustic": null,
+        "temperature": null
+      }
+    },
+    {
+      "name": "temperature drift (+15 C)",
+      "flagged": {
+        "vibration": 0.0,
+        "acoustic": 0.0,
+        "temperature": 0.016666666666666666
+      },
+      "reliability": {
+        "vibration": 0.9996649015365333,
+        "acoustic": 0.9996321838116109,
+        "temperature": 0.972826206382149
+      },
+      "weights": {
+        "vibration": 0.42863254115422084,
+        "acoustic": 0.4326929206703016,
+        "temperature": 0.13867453817547745
+      },
+      "confidence": {
+        "vibration": null,
+        "acoustic": null,
+        "temperature": null
+      },
+      "uncertainty": {
+        "vibration": null,
+        "acoustic": null,
+        "temperature": null
+      }
+    },
+    {
+      "name": "all sensors disconnected",
+      "flagged": {
+        "vibration": 1.0,
+        "acoustic": 1.0,
+        "temperature": 1.0
+      },
+      "reliability": {
+        "vibration": 0.0,
+        "acoustic": 0.0,
+        "temperature": 0.0
+      },
+      "weights": {
+        "vibration": 0.0,
+        "acoustic": 0.0,
+        "temperature": 0.0
+      },
+      "confidence": {
+        "vibration": null,
+        "acoustic": null,
+        "temperature": null
+      },
+      "uncertainty": {
+        "vibration": null,
+        "acoustic": null,
+        "temperature": null
+      }
+    }
+  ]
+}

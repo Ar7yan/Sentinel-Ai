@@ -1,0 +1,84 @@
+{
+  "data": "SIMULATED",
+  "target_coverage": 0.9,
+  "results": {
+    "vibration": {
+      "acoustic+temperature": {
+        "mode": "constant",
+        "coverage": 0.9295833333333333,
+        "coverage_per_run_min": 0.7340909090909091,
+        "coverage_per_run_max": 0.9992424242424243,
+        "uncertainty": 0.27116181466088146,
+        "confidence": 0.8949757041394247
+      },
+      "acoustic": {
+        "mode": "constant",
+        "coverage": 0.9323863636363636,
+        "coverage_per_run_min": 0.7287878787878788,
+        "coverage_per_run_max": 0.9992424242424243,
+        "uncertainty": 0.2779388152297861,
+        "confidence": 0.8873007172529989
+      },
+      "temperature": {
+        "mode": "constant",
+        "coverage": 0.9169318181818182,
+        "coverage_per_run_min": 0.3643939393939394,
+        "coverage_per_run_max": 1.0,
+        "uncertainty": 0.7484248260806964,
+        "confidence": 0.11324891549514926
+      }
+    },
+    "acoustic": {
+      "vibration+temperature": {
+        "mode": "constant",
+        "coverage": 0.9170192307692308,
+        "coverage_per_run_min": 0.6756410256410257,
+        "coverage_per_run_max": 0.9794871794871794,
+        "uncertainty": 0.24136015567542798,
+        "confidence": 0.9005528104329653
+      },
+      "vibration": {
+        "mode": "constant",
+        "coverage": 0.9275961538461538,
+        "coverage_per_run_min": 0.7185897435897436,
+        "coverage_per_run_max": 0.9826923076923076,
+        "uncertainty": 0.24711397009689923,
+        "confidence": 0.9040798191687437
+      },
+      "temperature": {
+        "mode": "constant",
+        "coverage": 0.9493910256410256,
+        "coverage_per_run_min": 0.6346153846153846,
+        "coverage_per_run_max": 1.0,
+        "uncertainty": 0.7696349252851133,
+        "confidence": 0.09353484585078597
+      }
+    },
+    "temperature": {
+      "vibration+acoustic": {
+        "mode": "constant",
+        "coverage": 0.8580208333333333,
+        "coverage_per_run_min": 0.36875,
+        "coverage_per_run_max": 0.975,
+        "uncertainty": 0.6833103210312832,
+        "confidence": 0.2768856979010923
+      },
+      "vibration": {
+        "mode": "constant",
+        "coverage": 0.8772916666666667,
+        "coverage_per_run_min": 0.7083333333333334,
+        "coverage_per_run_max": 0.975,
+        "uncertainty": 0.6692652893593322,
+        "confidence": 0.29230919675191824
+      },
+      "acoustic": {
+        "mode": "constant",
+        "coverage": 0.8509375,
+        "coverage_per_run_min": 0.47708333333333336,
+        "coverage_per_run_max": 0.9791666666666666,
+        "uncertainty": 0.7240250176907771,
+        "confidence": 0.18560225782012252
+      }
+    }
+  }
+}

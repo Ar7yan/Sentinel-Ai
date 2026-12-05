@@ -1,0 +1,22 @@
+# Python
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Frontend
+node_modules/
+dist/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Generated data and trained models
+/data/*
+/models/*
+
+# Logs and OS files
+*.log
+Thumbs.dbdocs-private/

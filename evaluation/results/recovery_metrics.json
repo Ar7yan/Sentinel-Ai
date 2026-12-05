@@ -1,0 +1,38 @@
+{
+  "data": "SIMULATED",
+  "results": {
+    "vibration": {
+      "outage_nmae": 0.2021782290264774,
+      "probation_nmae": 0.2118618862303578,
+      "coverage_before": 0.9136969696969699,
+      "coverage_after": 0.9301818181818182,
+      "worst_before": 0.7090909090909091,
+      "worst_after": 0.823030303030303,
+      "mean_scale": 1.0766337791493406,
+      "runs_widened": 6,
+      "runs": 20
+    },
+    "acoustic": {
+      "outage_nmae": 0.20218005279077814,
+      "probation_nmae": 0.1978067425651206,
+      "coverage_before": 0.8947179487179489,
+      "coverage_after": 0.9168717948717949,
+      "worst_before": 0.6358974358974359,
+      "worst_after": 0.7764102564102564,
+      "mean_scale": 1.0435457342079704,
+      "runs_widened": 6,
+      "runs": 20
+    },
+    "temperature": {
+      "outage_nmae": 0.7679530377348348,
+      "probation_nmae": 0.7475006622278275,
+      "coverage_before": 0.8593333333333332,
+      "coverage_after": 0.908,
+      "worst_before": 0.5133333333333333,
+      "worst_after": 0.69,
+      "mean_scale": 1.1363441533680512,
+      "runs_widened": 10,
+      "runs": 20
+    }
+  }
+}

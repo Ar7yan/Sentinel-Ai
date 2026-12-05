@@ -1,0 +1,432 @@
+{
+  "data": "SIMULATED",
+  "removal_grid": {
+    "vibration+acoustic+temperature": {
+      "majority": {
+        "accuracy": 0.45166666666666666,
+        "macro_f1": 0.20742441637964026,
+        "critical_recall": 0.0
+      },
+      "mean_impute": {
+        "accuracy": 0.96375,
+        "macro_f1": 0.9571562741303682,
+        "critical_recall": 0.9817415730337079,
+        "severity_mae": 0.01773284442712971
+      },
+      "reconstruct": {
+        "accuracy": 0.96375,
+        "macro_f1": 0.9571562741303682,
+        "critical_recall": 0.9817415730337079,
+        "severity_mae": 0.01773284442712971
+      },
+      "sentinel_subset": {
+        "accuracy": 0.96375,
+        "macro_f1": 0.9571562741303682,
+        "critical_recall": 0.9817415730337079,
+        "severity_mae": 0.01773284442712971
+      },
+      "sentinel_fusion": {
+        "accuracy": 0.9570833333333333,
+        "macro_f1": 0.948938608675061,
+        "critical_recall": 0.9859550561797753,
+        "severity_mae": 0.024834363349330812
+      }
+    },
+    "vibration+acoustic": {
+      "majority": {
+        "accuracy": 0.45166666666666666,
+        "macro_f1": 0.20742441637964026,
+        "critical_recall": 0.0
+      },
+      "mean_impute": {
+        "accuracy": 0.9683333333333334,
+        "macro_f1": 0.9631658928136876,
+        "critical_recall": 0.9339887640449438,
+        "severity_mae": 0.018388700614785005
+      },
+      "reconstruct": {
+        "accuracy": 0.9579166666666666,
+        "macro_f1": 0.9495397310749129,
+        "critical_recall": 0.9831460674157303,
+        "severity_mae": 0.01874029758175536
+      },
+      "sentinel_subset": {
+        "accuracy": 0.9641666666666666,
+        "macro_f1": 0.9574296487226818,
+        "critical_recall": 0.9775280898876404,
+        "severity_mae": 0.01782630246312639
+      },
+      "sentinel_fusion": {
+        "accuracy": 0.96,
+        "macro_f1": 0.9526851829754351,
+        "critical_recall": 0.9803370786516854,
+        "severity_mae": 0.017153161923646684
+      }
+    },
+    "vibration+temperature": {
+      "majority": {
+        "accuracy": 0.45166666666666666,
+        "macro_f1": 0.20742441637964026,
+        "critical_recall": 0.0
+      },
+      "mean_impute": {
+        "accuracy": 0.58375,
+        "macro_f1": 0.5896502403412208,
+        "critical_recall": 0.42134831460674155,
+        "severity_mae": 0.16822034345137954
+      },
+      "reconstruct": {
+        "accuracy": 0.9395833333333333,
+        "macro_f1": 0.9276813388312494,
+        "critical_recall": 0.973314606741573,
+        "severity_mae": 0.0252194479292191
+      },
+      "sentinel_subset": {
+        "accuracy": 0.9404166666666667,
+        "macro_f1": 0.9283663687475118,
+        "critical_recall": 0.9775280898876404,
+        "severity_mae": 0.025179670195446167
+      },
+      "sentinel_fusion": {
+        "accuracy": 0.9366666666666666,
+        "macro_f1": 0.9240667226312311,
+        "critical_recall": 0.9775280898876404,
+        "severity_mae": 0.042567808872973865
+      }
+    },
+    "acoustic+temperature": {
+      "majority": {
+        "accuracy": 0.45166666666666666,
+        "macro_f1": 0.20742441637964026,
+        "critical_recall": 0.0
+      },
+      "mean_impute": {
+        "accuracy": 0.8225,
+        "macro_f1": 0.7850646686709387,
+        "critical_recall": 0.4705056179775281,
+        "severity_mae": 0.08526034552995336
+      },
+      "reconstruct": {
+        "accuracy": 0.9708333333333333,
+        "macro_f1": 0.9661850578689292,
+        "critical_recall": 0.9648876404494382,
+        "severity_mae": 0.01884568944229361
+      },
+      "sentinel_subset": {
+        "accuracy": 0.9595833333333333,
+        "macro_f1": 0.952086647860264,
+        "critical_recall": 0.9747191011235955,
+        "severity_mae": 0.01816539808944504
+      },
+      "sentinel_fusion": {
+        "accuracy": 0.9641666666666666,
+        "macro_f1": 0.9576483888340558,
+        "critical_recall": 0.976123595505618,
+        "severity_mae": 0.04337898692085466
+      }
+    },
+    "vibration": {
+      "majority": {
+        "accuracy": 0.45166666666666666,
+        "macro_f1": 0.20742441637964026,
+        "critical_recall": 0.0
+      },
+      "mean_impute": {
+        "accuracy": 0.5275,
+        "macro_f1": 0.53244710042498,
+        "critical_recall": 0.3806179775280899,
+        "severity_mae": 0.17620701847461595
+      },
+      "reconstruct": {
+        "accuracy": 0.9341666666666667,
+        "macro_f1": 0.9206920260751108,
+        "critical_recall": 0.9789325842696629,
+        "severity_mae": 0.0263797355077611
+      },
+      "sentinel_subset": {
+        "accuracy": 0.9325,
+        "macro_f1": 0.9197413859559608,
+        "critical_recall": 0.9592696629213483,
+        "severity_mae": 0.026246956970357668
+      },
+      "sentinel_fusion": {
+        "accuracy": 0.9325,
+        "macro_f1": 0.9197413859559608,
+        "critical_recall": 0.9592696629213483,
+        "severity_mae": 0.026246956970357668
+      }
+    },
+    "acoustic": {
+      "majority": {
+        "accuracy": 0.45166666666666666,
+        "macro_f1": 0.20742441637964026,
+        "critical_recall": 0.0
+      },
+      "mean_impute": {
+        "accuracy": 0.8120833333333334,
+        "macro_f1": 0.7704575580106364,
+        "critical_recall": 0.4353932584269663,
+        "severity_mae": 0.09349433535081632
+      },
+      "reconstruct": {
+        "accuracy": 0.9766666666666667,
+        "macro_f1": 0.9729588603353925,
+        "critical_recall": 0.9676966292134831,
+        "severity_mae": 0.019791933578148797
+      },
+      "sentinel_subset": {
+        "accuracy": 0.9675,
+        "macro_f1": 0.9615482108404833,
+        "critical_recall": 0.9705056179775281,
+        "severity_mae": 0.01806558277696683
+      },
+      "sentinel_fusion": {
+        "accuracy": 0.9675,
+        "macro_f1": 0.9615482108404833,
+        "critical_recall": 0.9705056179775281,
+        "severity_mae": 0.01806558277696683
+      }
+    },
+    "temperature": {
+      "majority": {
+        "accuracy": 0.45166666666666666,
+        "macro_f1": 0.20742441637964026,
+        "critical_recall": 0.0
+      },
+      "mean_impute": {
+        "accuracy": 0.25166666666666665,
+        "macro_f1": 0.13404349755881048,
+        "critical_recall": 0.0,
+        "severity_mae": 0.25841740480483605
+      },
+      "reconstruct": {
+        "accuracy": 0.6083333333333333,
+        "macro_f1": 0.5665977174783826,
+        "critical_recall": 0.3047752808988764,
+        "severity_mae": 0.1669190627619711
+      },
+      "sentinel_subset": {
+        "accuracy": 0.695,
+        "macro_f1": 0.6462300916368818,
+        "critical_recall": 0.6278089887640449,
+        "severity_mae": 0.17342646967751393
+      },
+      "sentinel_fusion": {
+        "accuracy": 0.695,
+        "macro_f1": 0.6462300916368818,
+        "critical_recall": 0.6278089887640449,
+        "severity_mae": 0.17342646967751393
+      }
+    }
+  },
+  "noise_experiment": {
+    "windows": 240,
+    "scenarios": {
+      "all sensors clean": {
+        "gated": {
+          "accuracy": 0.9708333333333333,
+          "macro_f1": 0.9649930789465673,
+          "critical_recall": 0.9726027397260274,
+          "severity_mae": 0.016696547143656308
+        },
+        "fusion": {
+          "accuracy": 0.9666666666666667,
+          "macro_f1": 0.9598011513987036,
+          "critical_recall": 0.9726027397260274,
+          "severity_mae": 0.025122092129331107
+        },
+        "trust_all": {
+          "accuracy": 0.9708333333333333,
+          "macro_f1": 0.9649930789465673,
+          "critical_recall": 0.9726027397260274,
+          "severity_mae": 0.016696547143656308
+        }
+      },
+      "acoustic noise 2x": {
+        "gated": {
+          "accuracy": 0.9458333333333333,
+          "macro_f1": 0.936940119513524,
+          "critical_recall": 0.9863013698630136,
+          "severity_mae": 0.025363497370986095
+        },
+        "fusion": {
+          "accuracy": 0.9333333333333333,
+          "macro_f1": 0.9190702986593992,
+          "critical_recall": 1.0,
+          "severity_mae": 0.169996272452474
+        },
+        "trust_all": {
+          "accuracy": 0.4625,
+          "macro_f1": 0.4132597754548974,
+          "critical_recall": 1.0,
+          "severity_mae": 0.23324783218684347
+        }
+      },
+      "acoustic noise 4x": {
+        "gated": {
+          "accuracy": 0.9458333333333333,
+          "macro_f1": 0.936940119513524,
+          "critical_recall": 0.9863013698630136,
+          "severity_mae": 0.025363497370986095
+        },
+        "fusion": {
+          "accuracy": 0.95,
+          "macro_f1": 0.941137891457616,
+          "critical_recall": 0.9863013698630136,
+          "severity_mae": 0.08369782414079448
+        },
+        "trust_all": {
+          "accuracy": 0.30416666666666664,
+          "macro_f1": 0.1554845580404686,
+          "critical_recall": 1.0,
+          "severity_mae": 0.48282986065411876
+        }
+      },
+      "vibration noise 2x": {
+        "gated": {
+          "accuracy": 0.9583333333333334,
+          "macro_f1": 0.9495797520312733,
+          "critical_recall": 0.958904109589041,
+          "severity_mae": 0.017336279059435897
+        },
+        "fusion": {
+          "accuracy": 0.9708333333333333,
+          "macro_f1": 0.9645191409897292,
+          "critical_recall": 0.958904109589041,
+          "severity_mae": 0.043522890378082435
+        },
+        "trust_all": {
+          "accuracy": 0.30416666666666664,
+          "macro_f1": 0.1554845580404686,
+          "critical_recall": 1.0,
+          "severity_mae": 0.23874936159309215
+        }
+      },
+      "vibration + acoustic noise 2x": {
+        "gated": {
+          "accuracy": 0.7208333333333333,
+          "macro_f1": 0.6819113116985457,
+          "critical_recall": 0.6575342465753424,
+          "severity_mae": 0.17312780756878135
+        },
+        "fusion": {
+          "accuracy": 0.30416666666666664,
+          "macro_f1": 0.1554845580404686,
+          "critical_recall": 1.0,
+          "severity_mae": 0.3546756647501378
+        },
+        "trust_all": {
+          "accuracy": 0.30416666666666664,
+          "macro_f1": 0.1554845580404686,
+          "critical_recall": 1.0,
+          "severity_mae": 0.45428407130910353
+        }
+      }
+    }
+  },
+  "strategy_selection_calibration": {
+    "windows": 100,
+    "scenarios": {
+      "all sensors clean": {
+        "gated": {
+          "accuracy": 0.99,
+          "macro_f1": 0.986907970735464,
+          "critical_recall": 1.0,
+          "severity_mae": 0.014511939870741558
+        },
+        "fusion": {
+          "accuracy": 0.99,
+          "macro_f1": 0.986907970735464,
+          "critical_recall": 1.0,
+          "severity_mae": 0.02432130658789463
+        },
+        "trust_all": {
+          "accuracy": 0.99,
+          "macro_f1": 0.986907970735464,
+          "critical_recall": 1.0,
+          "severity_mae": 0.014511939870741558
+        }
+      },
+      "acoustic noise 2x": {
+        "gated": {
+          "accuracy": 0.97,
+          "macro_f1": 0.9607843137254902,
+          "critical_recall": 1.0,
+          "severity_mae": 0.023525353215662133
+        },
+        "fusion": {
+          "accuracy": 0.94,
+          "macro_f1": 0.9255129314039476,
+          "critical_recall": 1.0,
+          "severity_mae": 0.189021026247789
+        },
+        "trust_all": {
+          "accuracy": 0.45,
+          "macro_f1": 0.44062619320351276,
+          "critical_recall": 1.0,
+          "severity_mae": 0.24480140123530028
+        }
+      },
+      "acoustic noise 4x": {
+        "gated": {
+          "accuracy": 0.97,
+          "macro_f1": 0.9607843137254902,
+          "critical_recall": 1.0,
+          "severity_mae": 0.023525353215662133
+        },
+        "fusion": {
+          "accuracy": 0.97,
+          "macro_f1": 0.9607843137254902,
+          "critical_recall": 1.0,
+          "severity_mae": 0.09953334287616324
+        },
+        "trust_all": {
+          "accuracy": 0.24,
+          "macro_f1": 0.12903225806451613,
+          "critical_recall": 1.0,
+          "severity_mae": 0.49995032442193105
+        }
+      },
+      "vibration noise 2x": {
+        "gated": {
+          "accuracy": 0.98,
+          "macro_f1": 0.9737654320987654,
+          "critical_recall": 0.9583333333333334,
+          "severity_mae": 0.015544949519070856
+        },
+        "fusion": {
+          "accuracy": 0.99,
+          "macro_f1": 0.9868471953578336,
+          "critical_recall": 0.9583333333333334,
+          "severity_mae": 0.04994276434570959
+        },
+        "trust_all": {
+          "accuracy": 0.24,
+          "macro_f1": 0.12903225806451613,
+          "critical_recall": 1.0,
+          "severity_mae": 0.24461767456945022
+        }
+      },
+      "vibration + acoustic noise 2x": {
+        "gated": {
+          "accuracy": 0.67,
+          "macro_f1": 0.6521551267313979,
+          "critical_recall": 0.8333333333333334,
+          "severity_mae": 0.18480391906210897
+        },
+        "fusion": {
+          "accuracy": 0.24,
+          "macro_f1": 0.12903225806451613,
+          "critical_recall": 1.0,
+          "severity_mae": 0.3833676778089339
+        },
+        "trust_all": {
+          "accuracy": 0.24,
+          "macro_f1": 0.12903225806451613,
+          "critical_recall": 1.0,
+          "severity_mae": 0.4551208085110904
+        }
+      }
+    }
+  }
+}

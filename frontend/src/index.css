@@ -1,0 +1,5 @@
+@import "tailwindcss";
+
+html, body, #root { height: 100%; margin: 0; padding: 0; }
+body { background: #0a0e14; color: #d7dee8; font-family: Inter, system-ui, sans-serif; }
+#root { width: 100%; max-width: none; text-align: left; }

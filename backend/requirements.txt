@@ -1,0 +1,16 @@
+# Web API
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.32,<1.0
+pydantic>=2.10,<3.0
+
+# Data, signal processing and ML
+numpy>=2.1,<3.0
+pandas>=2.2.3,<4.0
+scipy>=1.14.1,<2.0
+scikit-learn>=1.6,<2.0
+librosa>=0.11,<0.12
+joblib>=1.4,<2.0
+
+# Testing
+pytest>=8.3,<10.0
+httpx>=0.28,<1.0
