@@ -1,0 +1,55 @@
+{
+  "consistency_ref": {
+    "vibration": {
+      "use": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "median": 0.19498752741852368,
+      "mad": 0.12420684906682071
+    },
+    "acoustic": {
+      "use": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "median": 0.1874870043564969,
+      "mad": 0.09189872442271503
+    },
+    "temperature": {
+      "use": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "median": 0.5055871117103281,
+      "mad": 0.4637327114329759
+    }
+  },
+  "skill": {
+    "vibration": 0.9839825329776127,
+    "acoustic": 0.9933439094359342,
+    "temperature": 0.32728870773551255
+  }
+}

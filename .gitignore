@@ -16,6 +16,8 @@ dist/
 # Generated data and trained models
 /data/*
 /models/*
+!/models/*.joblib
+!/models/*.json
 
 # Logs and OS files
 *.log

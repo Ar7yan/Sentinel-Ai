@@ -1,0 +1,17 @@
+{
+  "vibration": {
+    "noise_ref": 0.1300650776491648,
+    "noise_median": 0.06227983658159708,
+    "dc_sigma": 0.009984518736135603
+  },
+  "acoustic": {
+    "noise_ref": 0.07758934684583096,
+    "noise_median": 0.05318772342878662,
+    "dc_sigma": 0.0010091075347733423
+  },
+  "temperature": {
+    "noise_ref": 0.0702149093950893,
+    "noise_median": 0.0436886075728446,
+    "dc_sigma": 1.0
+  }
+}
