@@ -1,23 +1,33 @@
 import { useState } from 'react'
 import {
-  LayoutDashboard, Activity, Cpu, FlaskConical, Target, ScrollText, Settings, Bell, Wifi, WifiOff,
+  Compass, LayoutDashboard, Activity, Cpu, FlaskConical, Target, ScrollText, Settings, Bell, Wifi, WifiOff,
 } from 'lucide-react'
 import { API, useSentinel } from './api'
 import { Badge, C, condColor } from './components'
 import { Overview, Live, Intelligence, Lab, Analytics, Logs, SettingsPage } from './pages'
+import { Guide } from './Guide'
 
 const NAV = [
-  ['overview', 'Overview', LayoutDashboard],
-  ['live', 'Live Monitoring', Activity],
-  ['intelligence', 'Sensor Intelligence', Cpu],
-  ['lab', 'Reconstruction Lab', FlaskConical],
-  ['analytics', 'Analytics', Target],
-  ['logs', 'System Logs', ScrollText],
-  ['settings', 'Settings', Settings],
+  ['guide', 'Start Here', Compass, 'Start here',
+    'What this app does, how to read it, and one-click demo stories.'],
+  ['overview', 'Machine Status', LayoutDashboard, 'Machine status',
+    'One-glance summary: is the machine healthy, and how many sensors can we still trust?'],
+  ['live', 'Sensors Live', Activity, 'Sensors live',
+    'Each sensor\'s live signal, whether it is working, and whether the value shown is measured or estimated.'],
+  ['intelligence', 'Why It Decided', Cpu, 'Why it decided',
+    'The reasoning: which sensors are trusted, what was estimated, and how sure the system is. More technical.'],
+  ['lab', 'Experiment Lab', FlaskConical, 'Experiment lab',
+    'Break sensors, add noise, and compare estimated values against the hidden truth.'],
+  ['analytics', 'Proof & Results', Target, 'Proof and results',
+    'Measured accuracy on machines the models never saw, compared against simple alternatives.'],
+  ['logs', 'Event Log', ScrollText, 'Event log',
+    'A timeline of everything that happened: failures, recoveries and condition changes.'],
+  ['settings', 'About & Limits', Settings, 'About and limits',
+    'Connection details and the honest list of what this system cannot do.'],
 ]
 
 export default function App() {
-  const [page, setPage] = useState('overview')
+  const [page, setPage] = useState('guide')
   const [seenAlerts, setSeenAlerts] = useState(0)
   const s = useSentinel()
   const { frame, history, events, controls, evaluation, actions, connected, error, lastUpdate } = s
@@ -27,24 +37,26 @@ export default function App() {
   const cond = frame?.health?.condition
   const statusText = !connected ? 'BACKEND OFFLINE' : cond ? `MACHINE ${cond.toUpperCase()}` : 'STANDBY'
   const statusCol = !connected ? C.bad : condColor(cond)
+  const current = NAV.find((n) => n[0] === page)
 
   return (
     <div className="flex h-full">
-      <aside className="hidden w-56 shrink-0 flex-col border-r border-[#1c2636] bg-[#0b111a] md:flex">
-        <div className="border-b border-[#1c2636] px-4 py-4">
-          <div className="text-lg font-semibold tracking-[0.2em] text-sky-300">SENTINEL AI</div>
-          <div className="mt-1 text-[10px] leading-tight text-slate-500">When sensors fail,<br />intelligence doesn't.</div>
+      <aside className="flex w-14 shrink-0 flex-col border-r border-[#1c2636] bg-[#0b111a] md:w-56">
+        <div className="border-b border-[#1c2636] px-2 py-4 md:px-4">
+          <div className="hidden text-lg font-semibold tracking-[0.2em] text-sky-300 md:block">SENTINEL AI</div>
+          <div className="hidden text-[10px] leading-tight text-slate-500 md:mt-1 md:block">When sensors fail,<br />intelligence doesn't.</div>
+          <div className="text-center text-sm font-bold text-sky-300 md:hidden">S</div>
         </div>
-        <nav className="flex-1 space-y-0.5 p-2">
+        <nav className="flex-1 space-y-0.5 p-1.5 md:p-2">
           {NAV.map(([id, label, Icon]) => (
-            <button key={id} onClick={() => setPage(id)}
-              className={`flex w-full items-center gap-2.5 rounded-md px-3 py-2 text-sm transition ${
+            <button key={id} onClick={() => setPage(id)} title={label}
+              className={`flex w-full items-center justify-center gap-2.5 rounded-md px-2 py-2 text-sm transition md:justify-start md:px-3 ${
                 page === id ? 'bg-[#38bdf8]/15 text-sky-200' : 'text-slate-400 hover:bg-[#142033] hover:text-slate-200'}`}>
-              <Icon size={16} /> {label}
+              <Icon size={16} /> <span className="hidden md:inline">{label}</span>
             </button>
           ))}
         </nav>
-        <div className="border-t border-[#1c2636] p-3 text-[10px] text-slate-600">SenseFusion · SNH-AI-04</div>
+        <div className="hidden border-t border-[#1c2636] p-3 text-[10px] text-slate-600 md:block">SenseFusion · SNH-AI-04</div>
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
@@ -84,6 +96,11 @@ export default function App() {
         )}
 
         <main className="flex-1 overflow-auto p-4">
+          <div className="mb-4">
+            <h1 className="text-lg font-semibold text-slate-100">{current[3]}</h1>
+            <p className="text-sm text-slate-500">{current[4]}</p>
+          </div>
+          {page === 'guide' && <Guide frame={frame} evaluation={evaluation} actions={actions} go={setPage} />}
           {page === 'overview' && <Overview frame={frame} history={history} actions={actions} />}
           {page === 'live' && <Live frame={frame} actions={actions} />}
           {page === 'intelligence' && <Intelligence frame={frame} actions={actions} />}
