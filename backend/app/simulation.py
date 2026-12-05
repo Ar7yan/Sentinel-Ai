@@ -93,6 +93,8 @@ class Simulation:
         self.last_frame: dict | None = None
         self._last_status: dict[str, str] = {}
         self._last_condition: str | None = None
+        self._pending_condition: str | None = None
+        self._pending_count = 0
         self.recon_stats = {m: _new_stats() for m in MODALITIES}
         self.cond_stats = {"windows": 0, "correct": 0, "not_assessed": 0}
 
@@ -270,11 +272,20 @@ class Simulation:
             self.cond_stats["correct"] += int(health.condition == truth_condition)
         else:
             self.cond_stats["not_assessed"] += 1
-        if health.available and health.condition != self._last_condition:
-            if self._last_condition is not None:
-                self._log("warning" if health.condition != "normal" else "info", "machine-health",
-                          f"Estimated condition changed: {self._last_condition} -> {health.condition}")
-            self._last_condition = health.condition
+        if health.available:
+            if health.condition == self._last_condition:
+                self._pending_condition, self._pending_count = None, 0
+            else:
+                if health.condition == self._pending_condition:
+                    self._pending_count += 1
+                else:
+                    self._pending_condition, self._pending_count = health.condition, 1
+                if self._last_condition is None or self._pending_count >= 3:
+                    if self._last_condition is not None:
+                        self._log("warning" if health.condition != "normal" else "info", "machine-health",
+                                  f"Estimated condition changed: {self._last_condition} -> {health.condition}")
+                    self._last_condition = health.condition
+                    self._pending_condition, self._pending_count = None, 0
 
         new_events = self.events_since(self._frame_event_id)
         self._frame_event_id = self._event_id
