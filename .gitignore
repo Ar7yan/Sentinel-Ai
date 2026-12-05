@@ -19,4 +19,5 @@ dist/
 
 # Logs and OS files
 *.log
-Thumbs.dbdocs-private/
+Thumbs.db
+docs-private/
