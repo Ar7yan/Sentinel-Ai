@@ -1,10 +1,12 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   Compass, LayoutDashboard, Activity, Cpu, FlaskConical, Target, ScrollText, Settings, Bell, Wifi, WifiOff,
 } from 'lucide-react'
 import { API, useSentinel } from './api'
 import { Badge, C, condColor } from './components'
-import { Live, Intelligence, Lab, Analytics, Logs, SettingsPage } from './pages'
+import { Intelligence, Lab, Analytics, Logs, SettingsPage } from './pages'
+import { Live } from './SensorsLive'
+import { WakeScreen } from './WakeScreen'
 import { Overview } from './OverviewPage'
 import { ScenarioBar } from './ScenarioBar'
 import { Guide } from './Guide'
@@ -33,6 +35,10 @@ export default function App() {
   const [seenAlerts, setSeenAlerts] = useState(0)
   const s = useSentinel()
   const { frame, history, events, controls, evaluation, actions, connected, error, lastUpdate } = s
+
+    const [ever, setEver] = useState(false)
+  useEffect(() => { if (connected) setEver(true) }, [connected])
+  if (!ever && !connected) return <WakeScreen />
 
   const alerts = events.filter((e) => e.level !== 'info').length
   const unseen = Math.max(0, alerts - seenAlerts)
@@ -106,7 +112,7 @@ export default function App() {
           </div>
           {page === 'guide' && <Guide frame={frame} evaluation={evaluation} actions={actions} go={setPage} />}
           {page === 'overview' && <Overview frame={frame} history={history} events={events} actions={actions} />}
-          {page === 'live' && <Live frame={frame} actions={actions} />}
+          {page === 'live' && <Live frame={frame} history={history} actions={actions} />}
           {page === 'intelligence' && <Intelligence frame={frame} actions={actions} />}
           {page === 'lab' && <Lab frame={frame} history={history} controls={controls} actions={actions} />}
           {page === 'analytics' && <Analytics evaluation={evaluation} frame={frame} />}
