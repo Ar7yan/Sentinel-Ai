@@ -1,0 +1,169 @@
+{
+  "data": "REAL (IM-VACD phone recordings, no temperature)",
+  "windows": 2466,
+  "recordings": 256,
+  "protocols": {
+    "unseen recordings": {
+      "reconstruction": {
+        "sound -> vibration features": {
+          "SENTINEL (ExtraTrees)": {
+            "r2": 0.6380854795704268,
+            "nmae": 0.4103915748470431
+          },
+          "Ridge": {
+            "r2": 0.2865227773459666,
+            "nmae": 0.6107624713482481
+          },
+          "Mean baseline": {
+            "r2": -0.04019743029132604,
+            "nmae": 0.7890326004623214
+          },
+          "interval_coverage": 0.892713133640553,
+          "interval_coverage_worst_recording": 0.47619047619047616,
+          "interval_coverage_best_recording": 1.0,
+          "n_train_windows": 1476,
+          "n_test_windows": 496,
+          "n_test_recordings": 52
+        },
+        "vibration -> sound features": {
+          "SENTINEL (ExtraTrees)": {
+            "r2": 0.5953198929216428,
+            "nmae": 0.41214574380564817
+          },
+          "Ridge": {
+            "r2": 0.39497174100542687,
+            "nmae": 0.5415834681735542
+          },
+          "Mean baseline": {
+            "r2": -0.08344226784446167,
+            "nmae": 0.7948752795694903
+          },
+          "interval_coverage": 0.9311414392059554,
+          "interval_coverage_worst_recording": 0.6410256410256411,
+          "interval_coverage_best_recording": 1.0,
+          "n_train_windows": 1476,
+          "n_test_windows": 496,
+          "n_test_recordings": 52
+        }
+      },
+      "decision": {
+        "majority (always faulty)": {
+          "balanced_accuracy": 0.5,
+          "macro_f1": 0.47624076029567053
+        },
+        "both sensors": {
+          "balanced_accuracy": 0.9922394678492239,
+          "macro_f1": 0.9600069112480563
+        },
+        "vibration missing: sound only": {
+          "balanced_accuracy": 0.9523281596452329,
+          "macro_f1": 0.8133167610528067
+        },
+        "vibration missing: mean imputation": {
+          "balanced_accuracy": 0.6911308203991131,
+          "macro_f1": 0.7345200409842333
+        },
+        "vibration missing: reconstruct then classify": {
+          "balanced_accuracy": 0.7967233308696724,
+          "macro_f1": 0.7771813626677417
+        },
+        "sound missing: vibration only": {
+          "balanced_accuracy": 0.9223946784922394,
+          "macro_f1": 0.7391826923076923
+        },
+        "sound missing: mean imputation": {
+          "balanced_accuracy": 0.9412416851441241,
+          "macro_f1": 0.7834721226947375
+        },
+        "sound missing: reconstruct then classify": {
+          "balanced_accuracy": 0.9933481152993349,
+          "macro_f1": 0.9654017857142857
+        }
+      }
+    },
+    "unseen phone (samsung_galaxy_a50)": {
+      "reconstruction": {
+        "sound -> vibration features": {
+          "SENTINEL (ExtraTrees)": {
+            "r2": -0.6454719401238851,
+            "nmae": 1.3123031362031885
+          },
+          "Ridge": {
+            "r2": -0.6582782267198907,
+            "nmae": 1.3930392941326373
+          },
+          "Mean baseline": {
+            "r2": -0.6468044014958553,
+            "nmae": 1.391190122228004
+          },
+          "interval_coverage": 0.5157540532272866,
+          "interval_coverage_worst_recording": 0.1746031746031746,
+          "interval_coverage_best_recording": 0.9920634920634921,
+          "n_train_windows": 1145,
+          "n_test_windows": 934,
+          "n_test_recordings": 96
+        },
+        "vibration -> sound features": {
+          "SENTINEL (ExtraTrees)": {
+            "r2": 0.267277859525243,
+            "nmae": 0.5630925656703397
+          },
+          "Ridge": {
+            "r2": -2.940963986329515,
+            "nmae": 1.2522606840944535
+          },
+          "Mean baseline": {
+            "r2": -0.23408220263547916,
+            "nmae": 0.7283837621606051
+          },
+          "interval_coverage": 0.8480480975127656,
+          "interval_coverage_worst_recording": 0.3923076923076923,
+          "interval_coverage_best_recording": 1.0,
+          "n_train_windows": 1145,
+          "n_test_windows": 934,
+          "n_test_recordings": 96
+        }
+      },
+      "decision": {
+        "majority (always faulty)": {
+          "balanced_accuracy": 0.5,
+          "macro_f1": 0.4671990872789504
+        },
+        "both sensors": {
+          "balanced_accuracy": 0.9506396984657854,
+          "macro_f1": 0.9134248553503304
+        },
+        "vibration missing: sound only": {
+          "balanced_accuracy": 0.9261294261294262,
+          "macro_f1": 0.7877539828759341
+        },
+        "vibration missing: mean imputation": {
+          "balanced_accuracy": 0.8336200031852206,
+          "macro_f1": 0.7924284213752173
+        },
+        "vibration missing: reconstruct then classify": {
+          "balanced_accuracy": 0.898853320592451,
+          "macro_f1": 0.9191831790256987
+        },
+        "sound missing: vibration only": {
+          "balanced_accuracy": 0.8814460901417422,
+          "macro_f1": 0.8225057689697299
+        },
+        "sound missing: mean imputation": {
+          "balanced_accuracy": 0.8432977650368955,
+          "macro_f1": 0.7628454878454878
+        },
+        "sound missing: reconstruct then classify": {
+          "balanced_accuracy": 0.8661092530657748,
+          "macro_f1": 0.7926837415281175
+        }
+      }
+    }
+  },
+  "notes": [
+    "Real data, but only 256 recordings; windows from one recording are correlated.",
+    "Accelerometer is about 99 Hz, so it sees shaft-rate motion only, not bearing or gear frequencies.",
+    "Temperature is not in this dataset and was not tested.",
+    "Reconstruction models are retrained on this data; the simulated-data models are not reused."
+  ]
+}
