@@ -4,7 +4,9 @@ import {
 } from 'lucide-react'
 import { API, useSentinel } from './api'
 import { Badge, C, condColor } from './components'
-import { Overview, Live, Intelligence, Lab, Analytics, Logs, SettingsPage } from './pages'
+import { Live, Intelligence, Lab, Analytics, Logs, SettingsPage } from './pages'
+import { Overview } from './OverviewPage'
+import { ScenarioBar } from './ScenarioBar'
 import { Guide } from './Guide'
 
 const NAV = [
@@ -60,15 +62,15 @@ export default function App() {
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex flex-wrap items-center gap-3 border-b border-[#1c2636] bg-[#0b111a] px-4 py-2.5">
+        <header className="flex flex-wrap items-center gap-2 border-b border-[#1c2636] bg-[#0b111a] px-3 py-2.5 sm:gap-3 sm:px-4">
           <Badge color={statusCol}>{statusText}</Badge>
-          <span className="text-xs text-slate-400">Machine <b className="text-slate-200">MTR-014</b> (simulated)</span>
-          <Badge color={C.recon}>Simulation mode</Badge>
+          <span className="hidden text-xs text-slate-400 sm:inline">Machine <b className="text-slate-200">MTR-014</b> (simulated)</span>
+          <Badge color={C.recon}>Simulation</Badge>
           <Badge color={frame?.running ? C.ok : C.muted}>{frame?.running ? 'live' : 'paused'}</Badge>
-          <span className="ml-auto flex items-center gap-4 text-xs text-slate-500">
+          <span className="ml-auto flex items-center gap-3 text-xs text-slate-500 sm:gap-4">
             <span className="flex items-center gap-1">
               {connected ? <Wifi size={14} color={C.ok} /> : <WifiOff size={14} color={C.bad} />}
-              Last update {lastUpdate ? lastUpdate.toLocaleTimeString() : '—'}
+              <span className="hidden sm:inline">Last update {lastUpdate ? lastUpdate.toLocaleTimeString() : '—'}</span>
             </span>
             <button className="relative" title="Alerts" onClick={() => { setSeenAlerts(alerts); setPage('logs') }}>
               <Bell size={17} />
@@ -79,29 +81,31 @@ export default function App() {
           </span>
         </header>
 
-        <div className="border-b border-amber-500/20 bg-amber-500/10 px-4 py-1 text-center text-[11px] text-amber-200">
+        <div className="border-b border-amber-500/20 bg-amber-500/10 px-3 py-1 text-center text-[11px] text-amber-200">
           All sensor data is SIMULATED. Reconstructed values are estimates, never measurements.
         </div>
 
+        <ScenarioBar frame={frame} actions={actions} connected={connected} />
+
         {error && (
-          <div className="flex items-center justify-between border-b border-red-500/30 bg-red-500/10 px-4 py-1.5 text-xs text-red-200">
+          <div className="flex items-center justify-between gap-3 border-b border-red-500/30 bg-red-500/10 px-4 py-1.5 text-xs text-red-200">
             <span>{String(error)}</span>
             <button onClick={() => s.setError(null)}>dismiss</button>
           </div>
         )}
         {!connected && (
           <div className="border-b border-red-500/30 bg-red-500/10 px-4 py-1.5 text-xs text-red-200">
-            Cannot reach the backend at {API}. Start it with: python -m uvicorn backend.app.main:app --port 8000
+            Cannot reach the backend at {API}. If it is the free hosted server it may be waking up (about a minute); otherwise start it with: python -m uvicorn backend.app.main:app --port 8000
           </div>
         )}
 
-        <main className="flex-1 overflow-auto p-4">
+        <main className="flex-1 overflow-auto p-3 sm:p-4">
           <div className="mb-4">
             <h1 className="text-lg font-semibold text-slate-100">{current[3]}</h1>
             <p className="text-sm text-slate-500">{current[4]}</p>
           </div>
           {page === 'guide' && <Guide frame={frame} evaluation={evaluation} actions={actions} go={setPage} />}
-          {page === 'overview' && <Overview frame={frame} history={history} actions={actions} />}
+          {page === 'overview' && <Overview frame={frame} history={history} events={events} actions={actions} />}
           {page === 'live' && <Live frame={frame} actions={actions} />}
           {page === 'intelligence' && <Intelligence frame={frame} actions={actions} />}
           {page === 'lab' && <Lab frame={frame} history={history} controls={controls} actions={actions} />}

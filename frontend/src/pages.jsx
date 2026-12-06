@@ -532,7 +532,7 @@ export function Logs({ events }) {
       {rows.length === 0 ? <Empty>No events yet.</Empty> : (
         <div className="max-h-[70vh] overflow-auto font-mono text-xs">
           {rows.map((e) => (
-            <div key={e.id} className="flex gap-3 border-b border-[#1c2636] py-1.5">
+            <div key={e.id} className="flex flex-wrap gap-x-3 border-b border-[#1c2636] py-1.5">
               <span className="w-14 shrink-0 text-slate-500">t={e.t}</span>
               <span className="w-16 shrink-0 font-semibold uppercase" style={{ color: col(e.level) }}>{e.level}</span>
               <span className="w-28 shrink-0 text-slate-500">{e.source}</span>
