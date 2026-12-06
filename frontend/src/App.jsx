@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   Compass, LayoutDashboard, Activity, Cpu, FlaskConical, Target, ScrollText, Settings, Bell, Wifi, WifiOff,
 } from 'lucide-react'
@@ -37,7 +37,16 @@ export default function App() {
   const { frame, history, events, controls, evaluation, actions, connected, error, lastUpdate } = s
 
     const [ever, setEver] = useState(false)
-  useEffect(() => { if (connected) setEver(true) }, [connected])
+    useEffect(() => { if (connected) setEver(true) }, [connected])
+
+  // On a fresh, idle server start Scenario A once, so the dashboard is alive on first load.
+  const autoRef = useRef(false)
+  useEffect(() => {
+    if (connected && controls && !frame && !controls.running && !autoRef.current) {
+      autoRef.current = true
+      actions.scenario('A')
+    }
+  }, [connected, controls, frame]) // eslint-disable-line react-hooks/exhaustive-deps
   if (!ever && !connected) return <WakeScreen />
 
   const alerts = events.filter((e) => e.level !== 'info').length

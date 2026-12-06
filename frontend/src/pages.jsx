@@ -152,6 +152,20 @@ export function Intelligence({ frame, actions }) {
   const z = fusion.consistency_z || {}
   return (
     <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
+      <div className="rounded-lg border border-[#38bdf8]/30 bg-[#38bdf8]/10 px-4 py-3 text-sm xl:col-span-2">
+        <b className="text-sky-200">In one sentence: </b>
+        {(() => {
+          const lost = MODALITIES.filter((m) => S[m].status !== 'online')
+          const est = MODALITIES.filter((m) => S[m].source === 'reconstructed')
+          if (!lost.length) return 'All sensors are healthy, so the decision uses all three, weighted by how informative each one is.'
+          if (lost.length === 3) return 'No sensor is working, so the system cannot judge the machine and will not invent a value.'
+          const names = lost.map(cap).join(' and ')
+          const est_text = est.length
+            ? `${est.map(cap).join(' and ')} ${est.length > 1 ? 'are' : 'is'} estimated from the remaining sensors, with the confidence shown below. `
+            : ''
+          return `${names} ${lost.length > 1 ? 'are' : 'is'} not trustworthy, so ${lost.length > 1 ? 'they were' : 'it was'} left out of the decision. ${est_text}The machine condition is judged from the sensors that still work.`
+        })()}
+      </div>
       <Panel title="System explanation (generated from live backend results)">
         {ex ? (
           <div className="space-y-3 text-sm">
@@ -306,6 +320,7 @@ export function Lab({ frame, history, controls, actions }) {
         <p className="mt-2 text-xs text-slate-500">Use the "degrading" profile for meaningful demos: a healthy machine makes the condition trivially "normal".</p>
       </Panel>
 
+     
       <Panel title="Demo scenarios">
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-5">
           {SCENARIOS.map(([id, name, desc]) => (
