@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 
 export const API = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'
 const WS_URL = API.replace(/^http/, 'ws') + '/ws'
-export const http = axios.create({ baseURL: API, timeout: 20000 })
+export const http = axios.create({ baseURL: API, timeout: 90000 })
 
 export const MODALITIES = ['vibration', 'acoustic', 'temperature']
 const MAX_HISTORY = 300
