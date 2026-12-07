@@ -2,8 +2,25 @@ import axios from 'axios'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 export const API = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'
-const WS_URL = API.replace(/^http/, 'ws') + '/ws'
-export const http = axios.create({ baseURL: API, timeout: 90000 })
+
+// One id per browser tab (kept across reloads) so every visitor gets their own simulation.
+function makeSessionId() {
+  const fresh = () => {
+    const raw = (globalThis.crypto?.randomUUID?.() || `${Math.random().toString(36).slice(2)}${Date.now().toString(36)}`)
+    return `t${raw}`.replace(/[^A-Za-z0-9_-]/g, '').slice(0, 64)
+  }
+  try {
+    let v = sessionStorage.getItem('sentinel-sid')
+    if (!v || v.length < 8) { v = fresh(); sessionStorage.setItem('sentinel-sid', v) }
+    return v
+  } catch {
+    return fresh()
+  }
+}
+export const SID = makeSessionId()
+
+const WS_URL = API.replace(/^http/, 'ws') + '/ws?sid=' + encodeURIComponent(SID)
+export const http = axios.create({ baseURL: API, timeout: 90000, headers: { 'X-Session-Id': SID } })
 
 export const MODALITIES = ['vibration', 'acoustic', 'temperature']
 const MAX_HISTORY = 300
