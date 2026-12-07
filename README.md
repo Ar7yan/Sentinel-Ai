@@ -118,6 +118,27 @@ SENTINEL's pipeline is sensor-agnostic after feature extraction. Connecting a re
 
 None of this is built yet. The hosted demo runs only on simulated data.
 
+## How it works
+
+```mermaid
+flowchart LR
+  S["Sensors<br/>vibration, sound, temperature<br/>(simulated or uploaded CSV)"] --> H["Sensor health monitor<br/>online / degraded / offline<br/>checks missing, flat, noisy, offset"]
+  H --> F["Feature extraction<br/>from trusted sensors only"]
+  H -->|"sensor missing or unreliable"| R["Reconstruction<br/>ExtraTrees per missing sensor"]
+  F --> R
+  R --> U["Uncertainty<br/>90% conformal interval + confidence"]
+  F --> X["Adaptive fusion<br/>trust weights per sensor"]
+  U --> X
+  X --> E["Condition estimator<br/>normal / warning / critical<br/>uses measured values only"]
+  H --> V["Recovery engine<br/>probation after reconnect<br/>widen-only recalibration"]
+  V --> X
+  E --> A["FastAPI + WebSocket"]
+  X --> A
+  A --> D["React dashboard<br/>observed vs reconstructed, always labelled"]
+```
+
+Reconstructed values are shown as estimates with intervals and are never used as evidence for the machine condition.
+
 ## Limitations
 
 - Simulated data is cleaner than real machinery; real-world accuracy would be lower.

@@ -1,3 +1,4 @@
+import { ArchitectureDiagram } from './ArchitectureDiagram'
 import { useState } from 'react'
 import {
   ResponsiveContainer, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ReferenceLine,
@@ -562,7 +563,7 @@ export function Logs({ events }) {
 }
 
 // ------------------------------------------------------------------- Settings
-export function SettingsPage({ api, connected, controls, actions }) {
+function SettingsBase({ api, connected, controls, actions }) {
   return (
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
       <Panel title="Connection">
@@ -597,6 +598,15 @@ export function Analytics(props) {
     <div className="space-y-6">
       <AnalyticsBase {...props} />
       <RealDataPanel />
+    </div>
+  )
+}
+
+export function SettingsPage(props) {
+  return (
+    <div className="space-y-6">
+      <ArchitectureDiagram />
+      <SettingsBase {...props} />
     </div>
   )
 }
