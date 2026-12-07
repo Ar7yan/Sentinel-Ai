@@ -85,6 +85,39 @@ Numbers come from `evaluation/results/*.json` and the Analytics page.
 - **Acoustic sensor at 2x noise:** 94.6% with sensor-health gating vs 46.3% when all sensors are trusted blindly.
 - **Uncertainty:** 90% intervals reach about 92-95% average coverage for vibration and acoustic, but individual runs vary (worst run about 73%).
 
+## Real-data check (IM-VACD phone recordings)
+
+To test the core idea outside the simulator, I ran it on the public IM-VACD dataset: 256 real induction-motor recordings made with smartphones (3-axis accelerometer at about 99 Hz as the vibration sensor, microphone as the acoustic sensor). Temperature is not in this dataset, so it was not tested. Models were retrained on this data, and recordings (not windows) were split into train/calibration/test. Reproduce with `python -m ml.real_data`. Results are in `evaluation/results/real_data_metrics.json`.
+
+**Recordings the model had not seen (same phones, 52 test recordings)**
+
+| Task | SENTINEL (ExtraTrees) | Ridge | Mean baseline |
+|---|---|---|---|
+| Sound to vibration features, R² | 0.64 | 0.29 | -0.04 |
+| Vibration to sound features, R² | 0.60 | 0.40 | -0.08 |
+
+- 90% interval coverage: 89.3% and 93.1% on average, but as low as 48% on the worst single recording.
+- Healthy vs faulty with vibration missing (balanced accuracy): sound only 95.2%, reconstruct-then-classify 79.7%, mean imputation 69.1%.
+- Healthy vs faulty with sound missing: reconstruct-then-classify 99.3%, mean imputation 94.1%, vibration only 92.2%.
+
+**A phone the model had never seen (Galaxy A50, 96 test recordings)**
+
+- Sound to vibration reconstruction did **not** transfer: R² -0.65, no better than the mean baseline (-0.65); interval coverage 51.6%.
+- Vibration to sound was modest: R² 0.27 (mean baseline -0.23); Ridge failed (-2.94).
+- Reconstruct-then-classify did not beat simply using the remaining sensor (vibration missing: 89.9% vs 92.6% sound only; sound missing: 86.6% vs 88.1% vibration only), though both beat mean imputation.
+
+**What this means.** Reconstruction beats a mean baseline on real recordings similar to the training data, and falling back to the remaining sensor is the robust choice. Reconstruction does not transfer across devices without retraining or recalibration. Caveats: only 256 recordings, test recordings are repeats of the same conditions as training ones (so same-phone numbers are optimistic), 88% of windows are faulty, and the 99 Hz accelerometer cannot see bearing or gear frequencies.
+
+## Path to real machines
+
+SENTINEL's pipeline is sensor-agnostic after feature extraction. Connecting a real motor would need:
+
+1. An ingestion endpoint (for example MQTT or HTTP) that delivers one synchronized window per sensor per second in place of the simulator.
+2. Collecting healthy and faulty recordings from that specific machine, then retraining the reconstruction, uncertainty and health models on them. The real-data check above shows models do not transfer between devices as they are.
+3. Re-validating interval coverage on held-out recordings from that machine before trusting the confidence numbers.
+
+None of this is built yet. The hosted demo runs only on simulated data.
+
 ## Limitations
 
 - Simulated data is cleaner than real machinery; real-world accuracy would be lower.

@@ -232,6 +232,11 @@ def get_evaluation() -> dict:
         out[key] = json.loads(path.read_text()) if path.exists() else None
     return {"data": "SIMULATED", "results": out}
 
+@app.get("/api/real-data")
+def get_real_data() -> dict:
+    """Saved results of the real-data (IM-VACD) validation."""
+    path = RESULTS_DIR / "real_data_metrics.json"
+    return json.loads(path.read_text()) if path.exists() else {"available": False}
 
 @app.post("/api/control/start")
 async def start(s: Session = Depends(current_session)) -> dict:
