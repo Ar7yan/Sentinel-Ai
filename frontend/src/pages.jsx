@@ -9,6 +9,7 @@ import {
   C, Panel, Badge, Stat, Empty, Gauge, Waveform, TraceChart, btn, btnPrimary, fmt, pct, cap, abbr,
   condColor, statusColor, sourceColor, chartTip, chartTick,
 } from './components'
+import RealDataPanel from './RealDataPanel'
 
 const mean = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null)
 
@@ -412,7 +413,7 @@ function Bars({ data, keys, colors, unit = '', domain, height = 260 }) {
   )
 }
 
-export function Analytics({ evaluation, frame }) {
+function AnalyticsBase({ evaluation, frame }) {
   const { recon, unc, health, rec } = unwrap(evaluation)
   if (!evaluation) return <Panel title="Analytics"><Empty>Loading evaluation results from the backend…</Empty></Panel>
   if (!recon && !health) {
@@ -587,6 +588,15 @@ export function SettingsPage({ api, connected, controls, actions }) {
           <li>Reconstructed sensors add no new evidence for the health estimate; they keep the picture complete and explain it.</li>
         </ul>
       </Panel>
+    </div>
+  )
+}
+
+export function Analytics(props) {
+  return (
+    <div className="space-y-6">
+      <AnalyticsBase {...props} />
+      <RealDataPanel />
     </div>
   )
 }
