@@ -202,7 +202,7 @@ def root() -> dict:
     return {"name": "SENTINEL AI", "data": "SIMULATED", "docs": "/docs", "websocket": "/ws"}
 
 
-@app.get("/api/status")
+@app.api_route("/api/status", methods=["GET", "HEAD"])
 async def status(s: Session = Depends(current_session)) -> dict:
     return {"status": "ok", "mode": "simulation", "data": "SIMULATED", "running": s.sim.running,
             "window": s.sim.t, "sessions": len(sessions.sessions)}
